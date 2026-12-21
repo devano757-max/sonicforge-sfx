@@ -5,12 +5,12 @@
 ![Offline](https://img.shields.io/badge/Offline-100%25%20Standalone-10b981?style=for-the-badge)
 ![Audio](https://img.shields.io/badge/Export-44.1kHz%2016--bit%20WAV-00e5ff?style=for-the-badge)
 ![License](https://img.shields.io/badge/SFX%20Rights-100%25%20Royalty--Free-ff9e2c?style=for-the-badge)
-![Price](https://img.shields.io/badge/Full%20Version-%245%20%2F%20Rp75.000-6366f1?style=for-the-badge)
+![Price](https://img.shields.io/badge/Launch%20Promo-Rp49.000%20(Normal%20Rp75.000)-6366f1?style=for-the-badge)
 
 **Craft crisp game UI clicks, retro arcade sound effects, and cozy RPG chimes in seconds — 100% offline in a single zero-dependency HTML studio.**
 
-- **[Try the Live Interactive Web Demo](./docs/index.html#demo)** *(Play all 12 presets & real-time synth directly in your browser)*
-- **[Get Full Offline Version — $5 / Rp75.000](https://lynk.id/wann2405/ywxrjq4ymx1y/checkout)** *(Unlocks unlimited 16-bit `.WAV` export & 5x batch variations)*
+- **[Try the Live Interactive Web Demo](https://devano757-max.github.io/sonicforge-sfx/#demo)** *(Play all 12 presets & real-time synth directly in your browser)*
+- **[Get Full Offline Version — Rp49.000 ~~Rp75.000~~](https://lynk.id/wann2405/ywxrjq4ymx1y/checkout)** *(QRIS • E-Wallet • Bank Transfer — Instant Download, unlocks unlimited 16-bit `.WAV` export & 5x batch variations)*
 
 ---
 
@@ -38,4 +38,7 @@
 ## Get the Full Offline Version
 Support indie toolmaking and unlock unlimited `.WAV` exports + 5x batch variations forever (one-time payment, no subscription):
 
-**[Download SonicForge v1.0 Full Offline ($5 / Rp75.000)](https://lynk.id/wann2405/ywxrjq4ymx1y/checkout)**
+- **Launch Promo:** **Rp49.000** ~~Rp75.000~~ *(QRIS • E-Wallet • Bank Transfer — Instant Download)*
+- **Indonesia:** Bayar cepat via QRIS / E-Wallet / Transfer Bank dalam 10 detik, langsung unduh file ZIP offline!
+
+**[Download SonicForge v1.0 Full Offline — Rp49.000 ~~Rp75.000~~](https://lynk.id/wann2405/ywxrjq4ymx1y/checkout)**
