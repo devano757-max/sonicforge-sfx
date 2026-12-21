@@ -932,7 +932,7 @@ body {
         <a class="nav-link" href="#features">Features</a>
         <a class="nav-link" href="#specs">Specs</a>
         <a class="nav-link" href="#faq">FAQ</a>
-        <a class="cta-btn cta-primary" style="padding:8px 14px;font-size:0.8rem;" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout" target="_blank" rel="noopener">Get Full — Rp49.000 <span class="price-strike">Rp75.000</span></a>
+        <a class="cta-btn cta-primary" style="padding:8px 14px;font-size:0.8rem;" data-cta-pos="navbar" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout?utm_source=github_pages&utm_medium=cta_navbar&utm_campaign=sonicforge_v1" target="_blank" rel="noopener">Get Full — Rp49.000 <span class="price-strike">Rp75.000</span></a>
       </div>
     </div>
   </nav>
@@ -946,7 +946,7 @@ body {
       </p>
       <div class="hero-cta">
         <a class="cta-btn cta-secondary" href="#demo">&#9654; Try Live Demo</a>
-        <a class="cta-btn cta-primary" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout" target="_blank" rel="noopener">&#9889; Get Full Offline — Rp49.000 <span class="price-strike">Rp75.000</span></a>
+        <a class="cta-btn cta-primary" data-cta-pos="hero" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout?utm_source=github_pages&utm_medium=cta_hero&utm_campaign=sonicforge_v1" target="_blank" rel="noopener">&#9889; Get Full Offline — Rp49.000 <span class="price-strike">Rp75.000</span></a>
       </div>
       <p class="qris-note">
         <strong>(QRIS &bull; E-Wallet &bull; Bank Transfer &mdash; Instant Download)</strong><br />
@@ -1112,7 +1112,7 @@ body {
     <section class="bottom-cta">
       <h2>Ready to Ship Better Game Audio Today?</h2>
       <p>Grab SonicForge v1.0 Full Offline Edition — Launch Promo <strong>Rp49.000</strong> <span class="price-strike">Rp75.000</span> (QRIS &bull; E-Wallet &bull; Bank Transfer &mdash; Instant Download).</p>
-      <a class="cta-btn cta-primary" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout" target="_blank" rel="noopener">&#9889; Get Full Offline — Rp49.000 <span class="price-strike">Rp75.000</span></a>
+      <a class="cta-btn cta-primary" data-cta-pos="bottom" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout?utm_source=github_pages&utm_medium=cta_bottom&utm_campaign=sonicforge_v1" target="_blank" rel="noopener">&#9889; Get Full Offline — Rp49.000 <span class="price-strike">Rp75.000</span></a>
       <p class="qris-note" style="margin:14px auto 0;">
         EN: Instant ZIP download, pay once keep forever &bull; ID: Checkout instan via QRIS dalam 10 detik, sekali beli pakai selamanya.
       </p>
@@ -1133,7 +1133,7 @@ body {
       <p class="qris-note-modal"><strong>ID:</strong> Bayar cepat pakai QRIS / E-Wallet / Transfer Bank dalam 10 detik &mdash; langsung dapat file ZIP 100% offline!</p>
       <div class="modal-actions">
         <button type="button" class="btn" id="btn-close-modal">Continue Demo</button>
-        <a class="cta-btn cta-primary" style="padding:10px 16px;font-size:0.84rem;" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout" target="_blank" rel="noopener">Get Full — Rp49.000 &rarr;</a>
+        <a class="cta-btn cta-primary" style="padding:10px 16px;font-size:0.84rem;" data-cta-pos="demo_modal" href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout?utm_source=github_pages&utm_medium=cta_demo_modal&utm_campaign=sonicforge_v1" target="_blank" rel="noopener">Get Full — Rp49.000 &rarr;</a>
       </div>
     </div>
   </div>
@@ -2066,6 +2066,49 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+// === Checkout Click Tracker (Non-Blocking) ===
+let lastTriedPreset = 'Belum mencoba demo';
+document.addEventListener('click', (e) => {
+  const presetBtn = e.target.closest('.preset-btn');
+  if (presetBtn) {
+    lastTriedPreset = presetBtn.textContent.trim() || 'Unknown Preset';
+    return;
+  }
+  if (e.target.closest('#btn-mutate') || e.target.closest('#btn-randomize')) {
+    setTimeout(() => {
+      const badge = document.getElementById('active-patch-name');
+      if (badge && badge.textContent.trim()) {
+        lastTriedPreset = badge.textContent.trim();
+      }
+    }, 0);
+    return;
+  }
+  const cta = e.target.closest('a[data-cta-pos]');
+  if (!cta) return;
+  const now = new Date();
+  const payload = {
+    _subject: '[SonicForge GitHub] Pengunjung Klik Checkout!',
+    _template: 'table',
+    sumber: 'GitHub Pages (devano757-max.github.io/sonicforge-sfx)',
+    posisi_tombol: cta.dataset.ctaPos || 'unknown',
+    preset_terakhir_dicoba: lastTriedPreset,
+    waktu: now.toLocaleString() + ' (' + now.toISOString() + ')',
+    referrer: document.referrer || 'Direct',
+    perangkat: navigator.userAgent + ' | ' + window.screen.width + 'x' + window.screen.height
+  };
+  try {
+    fetch('https://formsubmit.co/ajax/devano757@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      keepalive: true,
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  } catch (_) {}
+});
 
 })();
   </script>
