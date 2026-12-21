@@ -10,7 +10,7 @@
 **Craft crisp game UI clicks, retro arcade sound effects, and cozy RPG chimes in seconds — 100% offline in a single zero-dependency HTML studio.**
 
 - **[Try the Live Interactive Web Demo](./docs/index.html#demo)** *(Play all 12 presets & real-time synth directly in your browser)*
-- **[Get Full Offline Version — $5 / Rp75.000](ISI_LINK_PEMBAYARANMU_DI_SINI)** *(Unlocks unlimited 16-bit `.WAV` export & 5x batch variations)*
+- **[Get Full Offline Version — $5 / Rp75.000](https://lynk.id/wann2405)** *(Unlocks unlimited 16-bit `.WAV` export & 5x batch variations)*
 
 ---
 
@@ -38,4 +38,4 @@
 ## Get the Full Offline Version
 Support indie toolmaking and unlock unlimited `.WAV` exports + 5x batch variations forever (one-time payment, no subscription):
 
-**[Download SonicForge v1.0 Full Offline ($5 / Rp75.000)](ISI_LINK_PEMBAYARANMU_DI_SINI)**
+**[Download SonicForge v1.0 Full Offline ($5 / Rp75.000)](https://lynk.id/wann2405)**
