@@ -1,0 +1,16 @@
+# SECURITY: Never publish paid full version, release archives, or private build sources
+dist/
+dist_demo/
+release/
+src/
+tests/
+build.mjs
+build_store.mjs
+deploy.mjs
+deploy.ps1
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

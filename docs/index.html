@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonicForge v1.0 — Offline Game UI &amp; Retro SFX Studio</title>
+  <meta name="description" content="Create crisp, royalty-free game UI clicks, retro arcade sound effects, and cozy RPG chimes in seconds. 100% offline Web Audio synthesizer with 44.1kHz 16-bit PCM WAV export." />
+  <meta name="keywords" content="game sfx generator, retro sound effects, ui click synthesizer, offline wav sfx studio, indie gamedev audio tool, web audio synth, 8-bit sfx, godot unity sound effects" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SonicForge v1.0 — Offline Game UI &amp; Retro SFX Studio" />
+  <meta property="og:description" content="Try the live interactive SFX studio right in your browser. Unlock unlimited 44.1kHz 16-bit .WAV exports and 5x batch variations for $5 / Rp75.000." />
+  <meta property="og:image" content="cover.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SonicForge v1.0 — Offline Game UI &amp; Retro SFX Studio" />
+  <meta name="twitter:description" content="12 hand-tuned presets, real-time synth, live oscilloscope, and 100% offline 16-bit WAV export for indie game devs." />
+  <meta name="twitter:image" content="cover.png" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SonicForge v1.0 — Offline Game UI & Retro SFX Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows, macOS, Linux (Any Modern Browser)",
+    "description": "Offline standalone Game UI and Retro SFX Synthesizer with 12 presets, real-time waveform monitor, and 44.1kHz 16-bit PCM WAV export.",
+    "image": "cover.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "ISI_LINK_PEMBAYARANMU_DI_SINI"
+    }
+  }
+  </script>
+
+  <style>
+:root {
+  --bg-deep: #080b11;
+  --bg-chassis: #111622;
+  --bg-panel: #161d2c;
+  --bg-inset: #0b0f18;
+  --border-subtle: #253047;
+  --border-bright: #344463;
+  --text-main: #edf2ff;
+  --text-muted: #8b9bb8;
+  --cyan: #00e5ff;
+  --cyan-dim: rgba(0, 229, 255, 0.16);
+  --amber: #ff9e2c;
+  --amber-dim: rgba(255, 158, 44, 0.16);
+  --emerald: #10b981;
+  --radius-lg: 14px;
+  --radius-md: 9px;
+  --radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at top center, #141c2e 0%, var(--bg-deep) 65%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.studio-shell {
+  width: 100%;
+  max-width: 1120px;
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+/* Header */
+.studio-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  background: linear-gradient(180deg, #182032 0%, #121826 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-led {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan), 0 0 24px rgba(0, 229, 255, 0.5);
+}
+
+.brand h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.brand .version {
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--cyan);
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.brand .demo-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #ffd199;
+  background: var(--amber-dim);
+  border: 1px solid rgba(255, 158, 44, 0.6);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text-muted);
+}
+
+.pill {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: 99px;
+}
+
+.pill strong {
+  color: var(--emerald);
+}
+
+/* Main Grid */
+.studio-grid {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 20px;
+  padding: 20px 24px 24px;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.panel-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.patch-badge {
+  color: var(--amber);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Presets */
+.preset-group {
+  margin-bottom: 16px;
+}
+
+.preset-group:last-child {
+  margin-bottom: 0;
+}
+
+.preset-group-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #b7c5df;
+  margin-bottom: 8px;
+}
+
+.preset-group-title .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.preset-btn {
+  appearance: none;
+  background: var(--bg-inset);
+  color: #d6e0f5;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--border-bright);
+  background: #1b2436;
+  transform: translateY(-1px);
+}
+
+.preset-btn.active {
+  background: linear-gradient(180deg, rgba(0, 229, 255, 0.2) 0%, rgba(0, 229, 255, 0.08) 100%);
+  border-color: var(--cyan);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.18);
+}
+
+/* Right column */
+.synth-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Scope */
+.scope-wrap {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+}
+
+#waveform-canvas {
+  display: block;
+  width: 100%;
+  height: 156px;
+}
+
+.scope-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #0d1320;
+  border-top: 1px solid var(--border-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.scope-stats strong {
+  color: var(--cyan);
+}
+
+/* Transport & Actions */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border-bright);
+  background: #1d2638;
+  color: #eef4ff;
+  border-radius: var(--radius-md);
+  padding: 10px 15px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.14s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-play {
+  background: linear-gradient(180deg, #00e5ff 0%, #00b3cc 100%);
+  border-color: #4df0ff;
+  color: #03151a;
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.28);
+}
+
+.btn-mutate {
+  background: linear-gradient(180deg, rgba(255, 158, 44, 0.22) 0%, rgba(255, 158, 44, 0.1) 100%);
+  border-color: rgba(255, 158, 44, 0.55);
+  color: #ffd199;
+}
+
+.btn-export {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.26) 0%, rgba(16, 185, 129, 0.12) 100%);
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #a7f3d0;
+  margin-left: auto;
+}
+
+.btn-export-batch {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  border-color: #34d399;
+  color: #041d15;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+}
+
+/* Waveform selector */
+.wave-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.wave-btn {
+  appearance: none;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 9px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.wave-btn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-main);
+}
+
+.wave-btn.active {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: #ffcf8b;
+  box-shadow: 0 0 12px rgba(255, 158, 44, 0.2);
+}
+
+/* Sliders */
+.sliders-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 22px;
+}
+
+.control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.control-header label {
+  color: #c3d0e8;
+  font-weight: 600;
+}
+
+.readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--cyan);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid #08121a;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid #08121a;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  cursor: pointer;
+}
+
+/* Footer */
+.studio-footer {
+  padding: 12px 24px;
+  background: #0d121c;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+kbd {
+  background: #1b2436;
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text-main);
+  font-size: 0.7rem;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #162033;
+  border: 1px solid var(--cyan);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 999;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast.success {
+  border-color: var(--emerald);
+}
+
+/* Demo Upgrade Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  background: linear-gradient(180deg, #172033 0%, #101624 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 229, 255, 0.12);
+}
+
+.modal-badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  background: var(--amber-dim);
+  border: 1px solid rgba(255, 158, 44, 0.45);
+  padding: 3px 9px;
+  border-radius: 99px;
+  margin-bottom: 12px;
+}
+
+.modal-card h2 {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.modal-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #c7d4ec;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 860px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .sliders-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn-export {
+    margin-left: 0;
+  }
+}
+
+
+/* === Storefront Layout Overrides === */
+body {
+  display: block;
+  padding: 0;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(8, 11, 17, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  font-size: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-links a.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nav-links a.nav-link:hover {
+  color: #ffffff;
+}
+
+.page-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+.hero {
+  text-align: center;
+  padding: 58px 16px 42px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--cyan);
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  padding: 5px 14px;
+  border-radius: 99px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.8vw, 3.25rem);
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  max-width: 820px;
+  margin: 0 auto 16px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #00e5ff 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.cta-primary {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: #031b13;
+  border: 1px solid #34d399;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28);
+}
+
+.cta-secondary {
+  background: #172033;
+  color: #edf2ff;
+  border: 1px solid var(--border-bright);
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hero-trust span strong {
+  color: var(--text-main);
+}
+
+.section-block {
+  margin-top: 56px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.section-head h2 {
+  font-size: 1.65rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.section-head p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.feature-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.feature-card h3 {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.spec-box {
+  background: var(--bg-chassis);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.spec-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+.spec-lbl {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.faq-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.faq-item h3 {
+  font-size: 0.94rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.faq-item p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.bottom-cta {
+  margin-top: 56px;
+  background: linear-gradient(180deg, #172238 0%, #101726 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: 18px;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+.bottom-cta h2 {
+  font-size: 1.55rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.bottom-cta p {
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 0 auto 22px;
+  font-size: 0.92rem;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 26px 20px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .feature-grid, .specs-grid, .faq-list {
+    grid-template-columns: 1fr;
+  }
+  .nav-links a.nav-link {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="nav-brand" href="#">
+        <span class="brand-led" aria-hidden="true"></span>
+        SONICFORGE
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#demo">Live Demo</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#specs">Specs</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="cta-btn cta-primary" style="padding:8px 14px;font-size:0.8rem;" href="ISI_LINK_PEMBAYARANMU_DI_SINI" target="_blank" rel="noopener">Get Full — $5</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <section class="hero">
+      <div class="hero-eyebrow">100% OFFLINE &bull; ZERO DEPENDENCIES &bull; ROYALTY-FREE SFX</div>
+      <h1>Design Game UI &amp; Retro SFX in Seconds — <span>100% Offline</span></h1>
+      <p class="hero-sub">
+        SonicForge v1.0 is a standalone hardware-inspired Web Audio synthesizer built for indie game developers, web builders, and content creators. Test the live studio below right now, then grab the full offline edition for unlimited 16-bit .WAV exports.
+      </p>
+      <div class="hero-cta">
+        <a class="cta-btn cta-secondary" href="#demo">&#9654; Try Live Demo</a>
+        <a class="cta-btn cta-primary" href="ISI_LINK_PEMBAYARANMU_DI_SINI" target="_blank" rel="noopener">&#9889; Get Full Offline Version — $5 / Rp75.000</a>
+      </div>
+      <div class="hero-trust">
+        <span><strong>12</strong> Hand-Tuned Presets</span>
+        <span>&bull;</span>
+        <span><strong>44.1 kHz</strong> 16-bit PCM .WAV</span>
+        <span>&bull;</span>
+        <span><strong>5x</strong> 1-Click Batch Variations</span>
+        <span>&bull;</span>
+        <span><strong>One-Time</strong> Payment</span>
+      </div>
+    </section>
+
+    <!-- Live Interactive Demo -->
+    <section id="demo" aria-label="SonicForge Live Interactive Demo">
+      <div class="studio-shell">
+        <header class="studio-header">
+          <div class="brand">
+            <div class="brand-led" aria-hidden="true"></div>
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <h1>SONICFORGE</h1>
+                <span class="version">v1.0</span>
+                <span class="demo-badge" id="demo-badge">WEB DEMO</span>
+              </div>
+              <div class="brand-sub">Offline Game UI &amp; Retro SFX Studio</div>
+            </div>
+          </div>
+          <div class="header-meta">
+            <span class="pill">44.1 kHz / 16-bit PCM</span>
+            <span class="pill"><strong>LIVE PLAYABLE DEMO</strong></span>
+          </div>
+        </header>
+
+        <main class="studio-grid">
+          <section class="panel" aria-label="Preset Bank">
+            <div class="panel-title">
+              <span>Preset Bank (12)</span>
+              <span>3 Categories</span>
+            </div>
+            <div id="preset-bank"></div>
+          </section>
+
+          <div class="synth-column">
+            <section class="panel" aria-label="Oscilloscope and Export">
+              <div class="panel-title">
+                <span>Real-Time Waveform Monitor</span>
+                <span class="patch-badge" id="active-patch-name">Click</span>
+              </div>
+              <div class="scope-wrap">
+                <canvas id="waveform-canvas"></canvas>
+                <div class="scope-stats">
+                  <span>Duration: <strong id="stat-duration">--</strong></span>
+                  <span>Peak: <strong id="stat-peak">--</strong></span>
+                  <span>WAV Size: <strong id="stat-size">--</strong></span>
+                </div>
+              </div>
+
+              <div class="action-bar">
+                <button type="button" class="btn btn-play" id="btn-play">&#9654; Play</button>
+                <button type="button" class="btn btn-mutate" id="btn-mutate">&#10022; Mutate &plusmn;15%</button>
+                <button type="button" class="btn" id="btn-randomize">&#9861; Randomize</button>
+                <button type="button" class="btn btn-export" id="btn-export-wav">&#8681; Export .WAV</button>
+                <button type="button" class="btn btn-export-batch" id="btn-export-5">&#9889; Export 5 Variations (.wav)</button>
+              </div>
+            </section>
+
+            <section class="panel" aria-label="Synthesizer Controls">
+              <div class="panel-title">
+                <span>Synthesizer Engine</span>
+                <span>Web Audio Offline Renderer</span>
+              </div>
+
+              <div class="wave-selector" id="waveform-selector"></div>
+              <div class="sliders-grid" id="synth-sliders"></div>
+            </section>
+          </div>
+        </main>
+
+        <footer class="studio-footer">
+          <div>Shortcuts: <kbd>Space</kbd> Play &nbsp;&bull;&nbsp; <kbd>M</kbd> Mutate &nbsp;&bull;&nbsp; <kbd>R</kbd> Randomize</div>
+          <div>Royalty-Free Commercial SFX Export &bull; Zero External Dependencies</div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section-block">
+      <div class="section-head">
+        <h2>Built for Speed, Clarity &amp; Game Feel</h2>
+        <p>Everything you need to prototype and ship crisp sound effects without leaving your workflow.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>12 Game-Ready Presets</h3>
+          <p>Start instantly with tuned UI clicks, hover blips, confirms, errors, retro coins, jumps, lasers, explosions, cozy chimes, footsteps, chests, and level-ups.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Real-Time Synth &amp; Scope</h3>
+          <p>Dial in 5 waveforms, frequency sweeps, ADS envelope, and lowpass cutoff while watching the exact rendered waveform on a live oscilloscope.</p>
+        </div>
+        <div class="feature-card">
+          <h3>1-Click 5x Batch Variations</h3>
+          <p>Stop repetitive audio fatigue. Export 5 organically mutated .WAV variations in one click — ideal for footsteps, hits, and UI feedback.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specs -->
+    <section id="specs" class="section-block">
+      <div class="section-head">
+        <h2>Technical Specifications</h2>
+        <p>Clean, standard output ready for Unity, Godot, Unreal, GameMaker, RPG Maker, and web apps.</p>
+      </div>
+      <div class="specs-grid">
+        <div class="spec-box">
+          <div class="spec-val">44.1 kHz / 16-bit</div>
+          <div class="spec-lbl">Standard RIFF/WAVE PCM Mono</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-val">100% Offline</div>
+          <div class="spec-lbl">Single file:// HTML, zero server</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-val">Royalty-Free</div>
+          <div class="spec-lbl">Unlimited commercial game rights</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-val">Zero Bloat</div>
+          <div class="spec-lbl">~42 KB standalone, instant startup</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-block">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Can I use exported .WAV files in commercial games?</h3>
+          <p>Yes! Every .WAV sound effect you generate with SonicForge v1.0 is 100% royalty-free for unlimited personal and commercial games, apps, and videos — no attribution required.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does it really work 100% offline?</h3>
+          <p>Yes. After downloading SonicForge_v1.0.zip, just unzip and double-click index.html. It runs completely offline on Windows, macOS, and Linux with zero internet or installation needed.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between Web Demo and Full Version?</h3>
+          <p>The Web Demo lets you play all 12 presets, tweak every slider, and test Mutate/Randomize. The Full Offline Version unlocks unlimited 16-bit .WAV downloads and 1-click 5x batch variations.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is this a subscription?</h3>
+          <p>Never. Pay once ($5 / Rp75.000) and keep SonicForge v1.0 offline forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <h2>Ready to Ship Better Game Audio Today?</h2>
+      <p>Grab SonicForge v1.0 Full Offline Edition — instant download, one-time payment, unlimited royalty-free .WAV exports.</p>
+      <a class="cta-btn cta-primary" href="ISI_LINK_PEMBAYARANMU_DI_SINI" target="_blank" rel="noopener">&#9889; Get Full Offline Version — $5 / Rp75.000</a>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    SonicForge v1.0 &bull; Offline Game UI &amp; Retro SFX Studio &bull; Zero External Dependencies
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="demo-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-card">
+      <div class="modal-badge">WEB DEMO LIMITATION</div>
+      <h2 id="demo-modal-title">Unlock Unlimited .WAV Exports</h2>
+      <p class="modal-text">Full Offline Version Required — Download SonicForge v1.0 ($5 / Rp75.000) to unlock unlimited 16-bit .WAV exports, 5x batch variations, and 100% offline usage.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btn-close-modal">Continue Demo</button>
+        <a class="cta-btn cta-primary" style="padding:10px 16px;font-size:0.84rem;" href="ISI_LINK_PEMBAYARANMU_DI_SINI" target="_blank" rel="noopener">Get Full Version &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(() => {
+'use strict';
+window.__SONICFORGE_DEMO__ = true;
+
+// === wavEncoder.js ===
+/**
+ * SonicForge WAV Encoder
+ * Encodes Float32Array mono PCM samples into a 44.1kHz 16-bit PCM RIFF/WAVE ArrayBuffer.
+ */
+
+function encodeWAV(samples, sampleRate = 44100) {
+  if (!(samples instanceof Float32Array) && !Array.isArray(samples)) {
+    throw new TypeError('samples must be a Float32Array or Array of numbers');
+  }
+
+  const numChannels = 1;
+  const bitsPerSample = 16;
+  const bytesPerSample = bitsPerSample / 8;
+  const blockAlign = numChannels * bytesPerSample;
+  const byteRate = sampleRate * blockAlign;
+  const dataSize = samples.length * bytesPerSample;
+  const headerSize = 44;
+  const totalSize = headerSize + dataSize;
+
+  const buffer = new ArrayBuffer(totalSize);
+  const view = new DataView(buffer);
+
+  // RIFF chunk descriptor
+  writeString(view, 0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeString(view, 8, 'WAVE');
+
+  // fmt sub-chunk
+  writeString(view, 12, 'fmt ');
+  view.setUint32(16, 16, true); // PCM subchunk size
+  view.setUint16(20, 1, true);  // AudioFormat = 1 (PCM)
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, byteRate, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitsPerSample, true);
+
+  // data sub-chunk
+  writeString(view, 36, 'data');
+  view.setUint32(40, dataSize, true);
+
+  // PCM 16-bit signed integer samples
+  let offset = 44;
+  for (let i = 0; i < samples.length; i++) {
+    let s = samples[i];
+    if (Number.isNaN(s)) s = 0;
+    if (s > 1) s = 1;
+    else if (s < -1) s = -1;
+    const intSample = s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7fff);
+    view.setInt16(offset, intSample, true);
+    offset += 2;
+  }
+
+  return buffer;
+}
+
+function writeString(view, offset, str) {
+  for (let i = 0; i < str.length; i++) {
+    view.setUint8(offset + i, str.charCodeAt(i));
+  }
+}
+
+// === presets.js ===
+/**
+ * SonicForge Preset Bank (12 curated presets across 3 categories)
+ */
+
+const PRESET_CATEGORIES = [
+  { id: 'ui', label: 'UI / Interface', accent: '#00e5ff' },
+  { id: 'retro', label: 'Retro / Action', accent: '#ff9e2c' },
+  { id: 'cozy', label: 'Cozy / RPG', accent: '#10b981' }
+];
+
+const PRESETS = [
+  // --- UI ---
+  {
+    id: 'ui-click',
+    name: 'Click',
+    category: 'ui',
+    waveform: 'triangle',
+    baseFreq: 980,
+    freqSlide: -540,
+    attack: 0.002,
+    decay: 0.045,
+    sustain: 0.05,
+    filterCutoff: 6200,
+    volume: 0.78,
+    arp: null
+  },
+  {
+    id: 'ui-hover',
+    name: 'Hover',
+    category: 'ui',
+    waveform: 'sine',
+    baseFreq: 640,
+    freqSlide: 180,
+    attack: 0.006,
+    decay: 0.055,
+    sustain: 0.08,
+    filterCutoff: 4800,
+    volume: 0.55,
+    arp: null
+  },
+  {
+    id: 'ui-confirm',
+    name: 'Confirm',
+    category: 'ui',
+    waveform: 'sine',
+    baseFreq: 523,
+    freqSlide: 120,
+    attack: 0.005,
+    decay: 0.16,
+    sustain: 0.25,
+    filterCutoff: 7500,
+    volume: 0.75,
+    arp: [1, 1.2599, 1.4983]
+  },
+  {
+    id: 'ui-error',
+    name: 'Error',
+    category: 'ui',
+    waveform: 'sawtooth',
+    baseFreq: 210,
+    freqSlide: -95,
+    attack: 0.004,
+    decay: 0.22,
+    sustain: 0.35,
+    filterCutoff: 1450,
+    volume: 0.72,
+    arp: [1, 0.8409]
+  },
+
+  // --- Retro / Action ---
+  {
+    id: 'retro-coin',
+    name: 'Coin',
+    category: 'retro',
+    waveform: 'square',
+    baseFreq: 987,
+    freqSlide: 40,
+    attack: 0.002,
+    decay: 0.24,
+    sustain: 0.28,
+    filterCutoff: 9000,
+    volume: 0.68,
+    arp: [1, 1.3348]
+  },
+  {
+    id: 'retro-jump',
+    name: 'Jump',
+    category: 'retro',
+    waveform: 'square',
+    baseFreq: 220,
+    freqSlide: 560,
+    attack: 0.004,
+    decay: 0.22,
+    sustain: 0.18,
+    filterCutoff: 5200,
+    volume: 0.72,
+    arp: null
+  },
+  {
+    id: 'retro-laser',
+    name: 'Laser',
+    category: 'retro',
+    waveform: 'sawtooth',
+    baseFreq: 1320,
+    freqSlide: -1160,
+    attack: 0.002,
+    decay: 0.24,
+    sustain: 0.12,
+    filterCutoff: 6800,
+    volume: 0.74,
+    arp: null
+  },
+  {
+    id: 'retro-explosion',
+    name: 'Hit / Explosion',
+    category: 'retro',
+    waveform: 'noise',
+    baseFreq: 140,
+    freqSlide: -110,
+    attack: 0.003,
+    decay: 0.42,
+    sustain: 0.18,
+    filterCutoff: 980,
+    volume: 0.88,
+    arp: null
+  },
+
+  // --- Cozy / RPG ---
+  {
+    id: 'cozy-chime',
+    name: 'Chime',
+    category: 'cozy',
+    waveform: 'sine',
+    baseFreq: 880,
+    freqSlide: 25,
+    attack: 0.012,
+    decay: 0.48,
+    sustain: 0.32,
+    filterCutoff: 11000,
+    volume: 0.72,
+    arp: [1, 1.4983, 2.0]
+  },
+  {
+    id: 'cozy-footstep',
+    name: 'Footstep',
+    category: 'cozy',
+    waveform: 'noise',
+    baseFreq: 180,
+    freqSlide: -80,
+    attack: 0.005,
+    decay: 0.085,
+    sustain: 0.04,
+    filterCutoff: 620,
+    volume: 0.76,
+    arp: null
+  },
+  {
+    id: 'cozy-chest',
+    name: 'Chest Open',
+    category: 'cozy',
+    waveform: 'triangle',
+    baseFreq: 392,
+    freqSlide: 85,
+    attack: 0.015,
+    decay: 0.42,
+    sustain: 0.38,
+    filterCutoff: 6400,
+    volume: 0.76,
+    arp: [1, 1.2599, 1.4983, 2.0]
+  },
+  {
+    id: 'cozy-levelup',
+    name: 'Level Up',
+    category: 'cozy',
+    waveform: 'triangle',
+    baseFreq: 440,
+    freqSlide: 60,
+    attack: 0.008,
+    decay: 0.56,
+    sustain: 0.45,
+    filterCutoff: 8800,
+    volume: 0.8,
+    arp: [1, 1.2599, 1.4983, 1.8877, 2.0]
+  }
+];
+
+// === synthEngine.js ===
+/**
+ * SonicForge Synth Engine (Pure Web Audio API + OfflineAudioContext)
+ */
+
+const SAMPLE_RATE = 44100;
+
+const PARAM_LIMITS = {
+  baseFreq: { min: 40, max: 2400 },
+  freqSlide: { min: -1600, max: 1600 },
+  attack: { min: 0.001, max: 0.25 },
+  decay: { min: 0.02, max: 1.2 },
+  sustain: { min: 0.0, max: 1.0 },
+  filterCutoff: { min: 150, max: 16000 },
+  volume: { min: 0.05, max: 1.0 }
+};
+
+const WAVEFORMS = ['sine', 'square', 'sawtooth', 'triangle', 'noise'];
+
+function clamp(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+
+function sanitizeParams(p) {
+  return {
+    waveform: WAVEFORMS.includes(p.waveform) ? p.waveform : 'sine',
+    baseFreq: clamp(Number(p.baseFreq) || 440, PARAM_LIMITS.baseFreq.min, PARAM_LIMITS.baseFreq.max),
+    freqSlide: clamp(Number(p.freqSlide) || 0, PARAM_LIMITS.freqSlide.min, PARAM_LIMITS.freqSlide.max),
+    attack: clamp(Number(p.attack) || 0.005, PARAM_LIMITS.attack.min, PARAM_LIMITS.attack.max),
+    decay: clamp(Number(p.decay) || 0.2, PARAM_LIMITS.decay.min, PARAM_LIMITS.decay.max),
+    sustain: clamp(Number(p.sustain) || 0.2, PARAM_LIMITS.sustain.min, PARAM_LIMITS.sustain.max),
+    filterCutoff: clamp(Number(p.filterCutoff) || 6000, PARAM_LIMITS.filterCutoff.min, PARAM_LIMITS.filterCutoff.max),
+    volume: clamp(Number(p.volume) || 0.75, PARAM_LIMITS.volume.min, PARAM_LIMITS.volume.max),
+    arp: Array.isArray(p.arp) && p.arp.length > 1 ? p.arp.slice() : null
+  };
+}
+
+function mutateParams(params, amount = 0.15) {
+  const s = sanitizeParams(params);
+  const jitter = (val, min, max) => {
+    const factor = 1 + (Math.random() * 2 - 1) * amount;
+    return clamp(val * factor, min, max);
+  };
+  const slideJitter = s.freqSlide === 0
+    ? (Math.random() * 2 - 1) * 60
+    : s.freqSlide * (1 + (Math.random() * 2 - 1) * amount);
+
+  return sanitizeParams({
+    ...s,
+    baseFreq: Math.round(jitter(s.baseFreq, PARAM_LIMITS.baseFreq.min, PARAM_LIMITS.baseFreq.max)),
+    freqSlide: Math.round(clamp(slideJitter, PARAM_LIMITS.freqSlide.min, PARAM_LIMITS.freqSlide.max)),
+    attack: Number(jitter(s.attack, PARAM_LIMITS.attack.min, PARAM_LIMITS.attack.max).toFixed(4)),
+    decay: Number(jitter(s.decay, PARAM_LIMITS.decay.min, PARAM_LIMITS.decay.max).toFixed(3)),
+    sustain: Number(jitter(s.sustain || 0.1, PARAM_LIMITS.sustain.min, PARAM_LIMITS.sustain.max).toFixed(2)),
+    filterCutoff: Math.round(jitter(s.filterCutoff, PARAM_LIMITS.filterCutoff.min, PARAM_LIMITS.filterCutoff.max)),
+    volume: s.volume
+  });
+}
+
+function randomizeParams() {
+  const waveform = WAVEFORMS[Math.floor(Math.random() * WAVEFORMS.length)];
+  const isNoise = waveform === 'noise';
+  const baseFreq = isNoise
+    ? Math.round(80 + Math.random() * 350)
+    : Math.round(110 + Math.pow(Math.random(), 1.6) * 1400);
+  const freqSlide = Math.round((Math.random() * 2 - 1) * 900);
+  const attack = Number((0.002 + Math.pow(Math.random(), 2.4) * 0.08).toFixed(4));
+  const decay = Number((0.06 + Math.pow(Math.random(), 1.5) * 0.55).toFixed(3));
+  const sustain = Number((0.05 + Math.random() * 0.45).toFixed(2));
+  const filterCutoff = isNoise
+    ? Math.round(400 + Math.random() * 4200)
+    : Math.round(900 + Math.random() * 11000);
+  const useArp = !isNoise && Math.random() < 0.3;
+  const arpPatterns = [
+    [1, 1.2599],
+    [1, 1.3348],
+    [1, 1.2599, 1.4983],
+    [1, 0.8909, 0.7492]
+  ];
+  const arp = useArp ? arpPatterns[Math.floor(Math.random() * arpPatterns.length)] : null;
+
+  return sanitizeParams({
+    waveform,
+    baseFreq,
+    freqSlide,
+    attack,
+    decay,
+    sustain,
+    filterCutoff,
+    volume: 0.75,
+    arp
+  });
+}
+
+function createNoiseBuffer(ctx, durationSec) {
+  const length = Math.max(1, Math.ceil(durationSec * ctx.sampleRate));
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  return buffer;
+}
+
+function computeDuration(params) {
+  const s = sanitizeParams(params);
+  const sustainHold = s.sustain * 0.22;
+  const release = 0.045;
+  return clamp(s.attack + s.decay + sustainHold + release, 0.06, 1.8);
+}
+
+/**
+ * Renders sound parameters to an AudioBuffer (mono, 44.1kHz) using OfflineAudioContext.
+ */
+async function renderSoundBuffer(rawParams) {
+  const params = sanitizeParams(rawParams);
+  const duration = computeDuration(params);
+  const totalSamples = Math.ceil(duration * SAMPLE_RATE);
+
+  const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const ctx = new OfflineCtx(1, totalSamples, SAMPLE_RATE);
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(params.filterCutoff, 0);
+  filter.Q.setValueAtTime(1.4, 0);
+
+  const envGain = ctx.createGain();
+  const sustainLevel = Math.max(0.0001, params.volume * Math.max(0.06, params.sustain * 0.7));
+  const peakLevel = Math.max(0.001, params.volume);
+  const attackEnd = params.attack;
+  const decayEnd = attackEnd + params.decay;
+  const sustainEnd = Math.max(decayEnd, duration - 0.04);
+
+  envGain.gain.setValueAtTime(0.0001, 0);
+  envGain.gain.linearRampToValueAtTime(peakLevel, attackEnd);
+  envGain.gain.exponentialRampToValueAtTime(sustainLevel, decayEnd);
+  if (sustainEnd > decayEnd) {
+    envGain.gain.setValueAtTime(sustainLevel, sustainEnd);
+  }
+  envGain.gain.exponentialRampToValueAtTime(0.0001, duration);
+
+  filter.connect(envGain);
+  envGain.connect(ctx.destination);
+
+  if (params.waveform === 'noise') {
+    const noiseSrc = ctx.createBufferSource();
+    noiseSrc.buffer = createNoiseBuffer(ctx, duration);
+
+    // For noise, sweep the lowpass filter with freqSlide so the Sweep slider has clear sonic impact
+    const targetCutoff = clamp(params.filterCutoff + params.freqSlide * 2.5, 120, 16000);
+    filter.frequency.setValueAtTime(params.filterCutoff, 0);
+    filter.frequency.exponentialRampToValueAtTime(targetCutoff, Math.max(0.02, duration * 0.85));
+
+    // Also add a subtle sub-thump oscillator for punchy hits/footsteps
+    const subOsc = ctx.createOscillator();
+    const subGain = ctx.createGain();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(clamp(params.baseFreq, 40, 400), 0);
+    subOsc.frequency.exponentialRampToValueAtTime(28, Math.max(0.03, duration * 0.5));
+    subGain.gain.setValueAtTime(0.42, 0);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, Math.max(0.03, duration * 0.55));
+    subOsc.connect(subGain);
+    subGain.connect(filter);
+    subOsc.start(0);
+    subOsc.stop(duration);
+
+    noiseSrc.connect(filter);
+    noiseSrc.start(0);
+    noiseSrc.stop(duration);
+  } else {
+    const osc = ctx.createOscillator();
+    osc.type = params.waveform;
+
+    const endFreq = clamp(params.baseFreq + params.freqSlide, 25, 12000);
+    osc.frequency.setValueAtTime(params.baseFreq, 0);
+
+    if (params.arp && params.arp.length > 1) {
+      const stepCount = params.arp.length;
+      const stepDur = (duration * 0.78) / stepCount;
+      for (let i = 0; i < stepCount; i++) {
+        const t = i * stepDur;
+        const stepFreq = clamp(params.baseFreq * params.arp[i], 25, 12000);
+        osc.frequency.setValueAtTime(stepFreq, t);
+        if (i === stepCount - 1 && params.freqSlide !== 0) {
+          const finalFreq = clamp(stepFreq + params.freqSlide * 0.5, 25, 12000);
+          osc.frequency.exponentialRampToValueAtTime(finalFreq, duration);
+        }
+      }
+    } else {
+      osc.frequency.exponentialRampToValueAtTime(endFreq, Math.max(0.02, duration * 0.92));
+    }
+
+    osc.connect(filter);
+    osc.start(0);
+    osc.stop(duration);
+  }
+
+  return await ctx.startRendering();
+}
+
+// === app.js ===
+/**
+ * SonicForge v1.0 Application Controller
+ */
+
+
+
+const IS_DEMO = Boolean(window.__SONICFORGE_DEMO__);
+
+const state = {
+  activePresetId: PRESETS[0].id,
+  activePresetName: PRESETS[0].name,
+  params: sanitizeParams(PRESETS[0]),
+  audioCtx: null,
+  lastBuffer: null,
+  isPlaying: false,
+  playStartTime: 0,
+  playDuration: 0,
+  animFrameId: null
+};
+
+const SLIDER_CONFIG = [
+  { key: 'baseFreq', label: 'Base Frequency', min: 40, max: 2400, step: 1, unit: 'Hz', format: v => `${Math.round(v)} Hz` },
+  { key: 'freqSlide', label: 'Freq Sweep', min: -1600, max: 1600, step: 5, unit: 'Hz', format: v => `${v > 0 ? '+' : ''}${Math.round(v)} Hz` },
+  { key: 'attack', label: 'Attack', min: 0.001, max: 0.25, step: 0.001, unit: 'ms', format: v => `${Math.round(v * 1000)} ms` },
+  { key: 'decay', label: 'Decay', min: 0.02, max: 1.2, step: 0.005, unit: 'ms', format: v => `${Math.round(v * 1000)} ms` },
+  { key: 'sustain', label: 'Sustain', min: 0, max: 1, step: 0.01, unit: '%', format: v => `${Math.round(v * 100)}%` },
+  { key: 'filterCutoff', label: 'Lowpass Cutoff', min: 150, max: 16000, step: 10, unit: 'Hz', format: v => v >= 1000 ? `${(v / 1000).toFixed(2)} kHz` : `${Math.round(v)} Hz` },
+  { key: 'volume', label: 'Master Volume', min: 0.05, max: 1, step: 0.01, unit: '%', format: v => `${Math.round(v * 100)}%` }
+];
+
+function getAudioContext() {
+  if (!state.audioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    state.audioCtx = new AudioCtx();
+  }
+  if (state.audioCtx.state === 'suspended') {
+    state.audioCtx.resume();
+  }
+  return state.audioCtx;
+}
+
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.className = `toast show ${type}`;
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2400);
+}
+
+function slugify(str) {
+  return String(str || 'sfx')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '') || 'sfx';
+}
+
+function triggerWavDownload(samples, filename) {
+  const wavBuffer = encodeWAV(samples, SAMPLE_RATE);
+  const blob = new Blob([wavBuffer], { type: 'audio/wav' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+async function renderAndPlay(autoPlay = true) {
+  const buffer = await renderSoundBuffer(state.params);
+  state.lastBuffer = buffer;
+  updateAudioStats(buffer);
+
+  if (!autoPlay) {
+    drawWaveform(buffer.getChannelData(0), -1);
+    return;
+  }
+
+  const ctx = getAudioContext();
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  source.connect(ctx.destination);
+  source.start(0);
+
+  state.isPlaying = true;
+  state.playStartTime = performance.now();
+  state.playDuration = buffer.duration * 1000;
+
+  if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+  const samples = buffer.getChannelData(0);
+
+  const animate = (now) => {
+    const elapsed = now - state.playStartTime;
+    const progress = elapsed / state.playDuration;
+    if (progress < 1) {
+      drawWaveform(samples, progress);
+      state.animFrameId = requestAnimationFrame(animate);
+    } else {
+      state.isPlaying = false;
+      drawWaveform(samples, -1);
+    }
+  };
+  state.animFrameId = requestAnimationFrame(animate);
+}
+
+function updateAudioStats(buffer) {
+  const data = buffer.getChannelData(0);
+  let peak = 0;
+  for (let i = 0; i < data.length; i++) {
+    const a = Math.abs(data[i]);
+    if (a > peak) peak = a;
+  }
+  const durEl = document.getElementById('stat-duration');
+  const peakEl = document.getElementById('stat-peak');
+  const sizeEl = document.getElementById('stat-size');
+  if (durEl) durEl.textContent = `${Math.round(buffer.duration * 1000)} ms`;
+  if (peakEl) peakEl.textContent = `${Math.round(peak * 100)}%`;
+  if (sizeEl) {
+    const kb = ((44 + data.length * 2) / 1024).toFixed(1);
+    sizeEl.textContent = `${kb} KB`;
+  }
+}
+
+function drawWaveform(samples, playheadProgress = -1) {
+  const canvas = document.getElementById('waveform-canvas');
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.max(300, Math.floor(rect.width));
+  const height = Math.max(120, Math.floor(rect.height));
+
+  if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+  }
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // Background
+  ctx.fillStyle = '#070a10';
+  ctx.fillRect(0, 0, width, height);
+
+  // Oscilloscope grid
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.08)';
+  ctx.lineWidth = 1;
+  const cols = 10;
+  const rows = 4;
+  for (let i = 1; i < cols; i++) {
+    const x = (width / cols) * i;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+    ctx.stroke();
+  }
+  for (let j = 1; j < rows; j++) {
+    const y = (height / rows) * j;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+    ctx.stroke();
+  }
+
+  // Center zero line
+  const midY = height / 2;
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.2)';
+  ctx.beginPath();
+  ctx.moveTo(0, midY);
+  ctx.lineTo(width, midY);
+  ctx.stroke();
+
+  if (!samples || samples.length === 0) return;
+
+  // Waveform fill + stroke
+  const step = Math.max(1, Math.floor(samples.length / width));
+  const amp = height * 0.43;
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 229, 255, 0.55)';
+  ctx.shadowBlur = 10;
+  ctx.strokeStyle = '#00e5ff';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+
+  for (let x = 0; x < width; x++) {
+    const start = Math.floor((x / width) * samples.length);
+    let min = 1;
+    let max = -1;
+    for (let j = 0; j < step && start + j < samples.length; j++) {
+      const v = samples[start + j];
+      if (v < min) min = v;
+      if (v > max) max = v;
+    }
+    const yTop = midY - max * amp;
+    const yBot = midY - min * amp;
+    if (x === 0) {
+      ctx.moveTo(x, (yTop + yBot) / 2);
+    } else {
+      ctx.lineTo(x, yTop);
+      if (Math.abs(yBot - yTop) > 1.2) {
+        ctx.lineTo(x, yBot);
+      }
+    }
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Playhead cursor
+  if (playheadProgress >= 0 && playheadProgress <= 1) {
+    const px = playheadProgress * width;
+    const grad = ctx.createLinearGradient(px - 28, 0, px, 0);
+    grad.addColorStop(0, 'rgba(255, 158, 44, 0)');
+    grad.addColorStop(1, 'rgba(255, 158, 44, 0.22)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(Math.max(0, px - 28), 0, Math.min(28, px), height);
+
+    ctx.strokeStyle = '#ff9e2c';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(px, 0);
+    ctx.lineTo(px, height);
+    ctx.stroke();
+  }
+}
+
+function buildPresetUI() {
+  const container = document.getElementById('preset-bank');
+  container.innerHTML = '';
+
+  for (const cat of PRESET_CATEGORIES) {
+    const group = document.createElement('div');
+    group.className = 'preset-group';
+
+    const title = document.createElement('div');
+    title.className = 'preset-group-title';
+    title.innerHTML = `<span class="dot" style="background:${cat.accent}"></span>${cat.label}`;
+    group.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'preset-grid';
+
+    const items = PRESETS.filter(p => p.category === cat.id);
+    for (const preset of items) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-btn';
+      btn.dataset.id = preset.id;
+      btn.textContent = preset.name;
+      btn.addEventListener('click', () => {
+        state.activePresetId = preset.id;
+        state.activePresetName = preset.name;
+        state.params = sanitizeParams(preset);
+        syncControlsToState();
+        renderAndPlay(true);
+      });
+      grid.appendChild(btn);
+    }
+
+    group.appendChild(grid);
+    container.appendChild(group);
+  }
+}
+
+function buildWaveformButtons() {
+  const container = document.getElementById('waveform-selector');
+  container.innerHTML = '';
+
+  const labels = {
+    sine: 'Sine',
+    square: 'Square',
+    sawtooth: 'Saw',
+    triangle: 'Tri',
+    noise: 'Noise'
+  };
+
+  for (const wf of WAVEFORMS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wave-btn';
+    btn.dataset.wave = wf;
+    btn.textContent = labels[wf];
+    btn.addEventListener('click', () => {
+      state.params.waveform = wf;
+      syncControlsToState();
+      renderAndPlay(true);
+    });
+    container.appendChild(btn);
+  }
+}
+
+function buildSliders() {
+  const container = document.getElementById('synth-sliders');
+  container.innerHTML = '';
+
+  for (const cfg of SLIDER_CONFIG) {
+    const row = document.createElement('div');
+    row.className = 'control-row';
+
+    const header = document.createElement('div');
+    header.className = 'control-header';
+    header.innerHTML = `<label for="ctrl-${cfg.key}">${cfg.label}</label><span class="readout" id="val-${cfg.key}"></span>`;
+
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.id = `ctrl-${cfg.key}`;
+    input.min = cfg.min;
+    input.max = cfg.max;
+    input.step = cfg.step;
+    input.value = state.params[cfg.key];
+
+    input.addEventListener('input', () => {
+      state.params[cfg.key] = Number(input.value);
+      document.getElementById(`val-${cfg.key}`).textContent = cfg.format(state.params[cfg.key]);
+      renderAndPlay(false);
+    });
+    input.addEventListener('change', () => {
+      renderAndPlay(true);
+    });
+
+    row.appendChild(header);
+    row.appendChild(input);
+    container.appendChild(row);
+  }
+}
+
+function syncControlsToState() {
+  // Active preset highlight
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.id === state.activePresetId);
+  });
+
+  // Active waveform highlight
+  document.querySelectorAll('.wave-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.wave === state.params.waveform);
+  });
+
+  // Sliders & readouts
+  for (const cfg of SLIDER_CONFIG) {
+    const input = document.getElementById(`ctrl-${cfg.key}`);
+    const readout = document.getElementById(`val-${cfg.key}`);
+    if (input) input.value = state.params[cfg.key];
+    if (readout) readout.textContent = cfg.format(state.params[cfg.key]);
+  }
+
+  const badge = document.getElementById('active-patch-name');
+  if (badge) badge.textContent = state.activePresetName;
+}
+
+function openDemoModal() {
+  const modal = document.getElementById('demo-modal');
+  if (modal) modal.hidden = false;
+}
+
+function closeDemoModal() {
+  const modal = document.getElementById('demo-modal');
+  if (modal) modal.hidden = true;
+}
+
+function bindActions() {
+  const modal = document.getElementById('demo-modal');
+  const closeBtn = document.getElementById('btn-close-modal');
+  if (closeBtn) closeBtn.addEventListener('click', closeDemoModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeDemoModal();
+    });
+  }
+
+  document.getElementById('btn-play').addEventListener('click', () => {
+    renderAndPlay(true);
+  });
+
+  document.getElementById('btn-mutate').addEventListener('click', () => {
+    state.params = mutateParams(state.params, 0.15);
+    if (!state.activePresetName.endsWith(' (Mutated)')) {
+      state.activePresetName = `${state.activePresetName.replace(/ \(Mutated\)$/, '')} (Mutated)`;
+    }
+    syncControlsToState();
+    renderAndPlay(true);
+    showToast('Mutated ±15% from current patch', 'info');
+  });
+
+  document.getElementById('btn-randomize').addEventListener('click', () => {
+    state.activePresetId = null;
+    state.activePresetName = 'Random Patch';
+    state.params = randomizeParams();
+    syncControlsToState();
+    renderAndPlay(true);
+    showToast('Generated random SFX patch', 'info');
+  });
+
+  document.getElementById('btn-export-wav').addEventListener('click', async () => {
+    if (IS_DEMO) {
+      openDemoModal();
+      return;
+    }
+    const buffer = await renderSoundBuffer(state.params);
+    state.lastBuffer = buffer;
+    const filename = `sonicforge_${slugify(state.activePresetName)}.wav`;
+    triggerWavDownload(buffer.getChannelData(0), filename);
+    showToast(`Exported ${filename}`, 'success');
+  });
+
+  document.getElementById('btn-export-5').addEventListener('click', async () => {
+    if (IS_DEMO) {
+      openDemoModal();
+      return;
+    }
+    const btn = document.getElementById('btn-export-5');
+    btn.disabled = true;
+    const baseName = slugify(state.activePresetName.replace(/ \(Mutated\)$/, ''));
+    showToast('Rendering 5 WAV variations...', 'info');
+
+    try {
+      for (let i = 1; i <= 5; i++) {
+        const variantParams = i === 1 ? sanitizeParams(state.params) : mutateParams(state.params, 0.14);
+        const buf = await renderSoundBuffer(variantParams);
+        triggerWavDownload(buf.getChannelData(0), `sonicforge_${baseName}_var${i}.wav`);
+        await new Promise(r => setTimeout(r, 180));
+      }
+      showToast(`Exported 5 variations (${baseName}_var1..5.wav)`, 'success');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDemoModal();
+      return;
+    }
+    if (e.target.tagName === 'INPUT' && e.code !== 'Space') return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      renderAndPlay(true);
+    } else if (e.key.toLowerCase() === 'm') {
+      document.getElementById('btn-mutate').click();
+    } else if (e.key.toLowerCase() === 'r') {
+      document.getElementById('btn-randomize').click();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (state.lastBuffer) {
+      drawWaveform(state.lastBuffer.getChannelData(0), -1);
+    }
+  });
+}
+
+function init() {
+  if (IS_DEMO) {
+    const badge = document.getElementById('demo-badge');
+    if (badge) badge.hidden = false;
+  }
+  buildPresetUI();
+  buildWaveformButtons();
+  buildSliders();
+  bindActions();
+  syncControlsToState();
+  renderAndPlay(false);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+})();
+  </script>
+</body>
+</html>
