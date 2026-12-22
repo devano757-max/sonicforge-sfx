@@ -11,15 +11,17 @@
 </p>
 
 <p align="center">
-  <a href="https://devano757-max.github.io/sonicforge-sfx/"><img src="https://img.shields.io/badge/Live%20Demo-Play%20Now-00e5ff?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://devano757-max.github.io/sonicforge-sfx/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-00e5ff?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://devano757-max.itch.io/sonicforge-v10-offline-game-ui-retro-sfx-studio"><img src="https://img.shields.io/badge/Play%20on-itch.io-fa5c5c?style=for-the-badge&logo=itch.io&logoColor=white" alt="Play on itch.io" /></a>
   <img src="https://img.shields.io/badge/Mode-100%25%20Offline-10b981?style=for-the-badge" alt="100% Offline" />
   <img src="https://img.shields.io/badge/Audio-44.1kHz%2016--bit%20WAV-ff9e2c?style=for-the-badge" alt="44.1kHz 16-bit WAV" />
-  <img src="https://img.shields.io/badge/Dependencies-Zero-6366f1?style=for-the-badge" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/SFX%20License-100%25%20Royalty--Free-ec4899?style=for-the-badge" alt="Royalty-Free" />
 </p>
 
 <p align="center">
-  <a href="https://devano757-max.github.io/sonicforge-sfx/#demo"><strong>&#9654; Launch Live Interactive Demo</strong></a>
+  <a href="https://devano757-max.github.io/sonicforge-sfx/#demo"><strong>&#9654; Launch Live Demo (GitHub Pages)</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://devano757-max.itch.io/sonicforge-v10-offline-game-ui-retro-sfx-studio"><strong>&#127918; Play Web Demo on itch.io</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="https://lynk.id/wann2405/ywxrjq4ymx1y/checkout?utm_source=github_readme&utm_medium=cta_readme&utm_campaign=sonicforge_v1"><strong>&#9889; Get Full Offline v1.0 — Rp49.000 (Normal Rp75.000)</strong></a>
 </p>
@@ -58,5 +60,6 @@ Built with the pure **Web Audio API** and **`OfflineAudioContext`**, SonicForge 
 Pay once and keep SonicForge v1.0 offline forever — ready for **Unity, Godot, Unreal Engine, GameMaker, RPG Maker, and HTML5/Web games**.
 
 - **[Download Full Offline v1.0 — Rp49.000 ~~Rp75.000~~](https://lynk.id/wann2405/ywxrjq4ymx1y/checkout?utm_source=github_readme&utm_medium=cta_readme&utm_campaign=sonicforge_v1)**
+- **[Play Web Demo on itch.io](https://devano757-max.itch.io/sonicforge-v10-offline-game-ui-retro-sfx-studio)**
 - *Payment methods available: **QRIS, E-Wallet, and Indonesian Bank Transfer** — instant ZIP download right after checkout.*
 - *Want to test offline locally first? Grab the playable demo archive from [GitHub Releases](https://github.com/devano757-max/sonicforge-sfx/releases/tag/v1.0.0-demo).*
